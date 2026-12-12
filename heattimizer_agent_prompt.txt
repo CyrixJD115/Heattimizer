@@ -1,0 +1,60 @@
+# CODING AGENT PROMPT — Heattimizer (NFS Heat DLL mod, Linux/Proton)
+
+## Project
+**Heattimizer**: a lightweight DLL mod for **Need for Speed Heat (Steam)** that
+optimizes the video/cutscene decode path + minor perf, near-zero CPU overhead.
+x64 C++ (C++17/20), CMake, cross-compiled with **MinGW-w64 ON LINUX**.
+
+Target: `NeedForSpeedHeat.exe` (Frostbite 3, DX11), build 1.0.60.7040 / Steam
+build 10351341 (game abandoned June 2020 — exe stable, but see constraints).
+
+## Architecture (non-negotiable)
+1. **Proxy DLL**: ships as `dxgi.dll` beside the exe; Windows/Proton loads it via
+   DLL search order. Forward EVERY export to the real system DLL via
+   `GetProcAddress`. Template: https://github.com/VelocityPulse/NFSHeatMods
+2. **Runtime sig-scanning only** — never static offsets (exe is Denuvo-packed).
+   On signature mismatch: log `UNSUPPORTED`, exit gracefully, vanilla game.
+   Reference pattern: https://github.com/NorthLantern/Need-for-Speed-Heat-CG-Fix
+   (full source; runtime sig validation + APPLIED/UNSUPPORTED logging).
+3. **MinHook v1.3.x** (https://github.com/TsudaKageyu/minhook) for detours —
+   proven on this game by https://github.com/tomreason/nfsheatvr
+4. `Heattimizer.log` beside the exe: build hash, sig results, every patch
+   (address + original bytes + new bytes), final state.
+5. Kill-switch: env `HEATTIMIZER_DISABLE=1` → load, log, patch nothing.
+6. One DLL does everything (proxy names conflict with ReShade/overlays).
+
+## Milestones
+- **M1 Skeleton**: forwarding proxy loads under Proton, log writes, build
+  detection, kill-switch. Test: game runs identical to vanilla.
+- **M2 Video decode (core)**: reproduce the CG-Fix cutscene-decode patch
+  (respect its license; if restrictive, write our own from behavioral spec).
+  Then explore beyond: decode-thread priority/affinity, redundant-step removal.
+  Test: cutscene stutter gone, lower CPU spike vs vanilla.
+- **M3 CPU threads (minor perf)**: Heat has a 90-100% CPU load problem, currently
+  fixed only by a generated static `user.cfg`
+  (https://github.com/Octanium91/NFS_Heat_CPU_Load_FIX). Our angle: detect CPU
+  topology at runtime, apply thread caps/affinity live. Per-patch toggles in
+  `Heattimizer.ini`. Test: total CPU load drops, no fps loss.
+- **M4 Stretch (only if M1-M3 green)**: Frostbite dev-console unlock at runtime
+  (proof: https://www.nexusmods.com/needforspeedheat/mods/748); TAA→DLSS hook
+  (study https://github.com/TheWeaklessOne/nfs-heat-dlss). Own config flags.
+
+## Hard constraints
+- NEVER touch/bypass Denuvo (Steam exe ships it; proxy mods don't interact — keep it that way).
+- Optimization only: no network, no gameplay/physics changes.
+- Every patch logged + reversible + individually toggleable via `Heattimizer.ini`.
+- Sig fail → log, do nothing, run vanilla. Never guess.
+
+## Environment & testing (LINUX ONLY)
+- Dev + testing on Linux. Build: `x86_64-w64-mingw32-g++` / CMake toolchain file.
+- Test via **Steam Proton** (DX11 → DXVK): install DLL beside the exe through
+  Proton's compatdata path, launch, verify `Heattimizer.log` + patches applied.
+- Set `sudo sysctl kernel.split_lock_mitigate=0` (Alder Lake+: ~2x Proton perf);
+  benchmark BOTH with and without it — mod must not regress either way.
+- A/B options: ProtonGE vs stock, ESYNC/FSYNC, gamemoderun, MangoHud for numbers.
+- Benchmarks: same route/settings, 3+ runs; avg fps, 1% lows, CPU load (MangoHud).
+
+## First task
+**M1 only**: forwarding-proxy skeleton (CMake toolchain for MinGW, dxgi export
+forwarding, MinHook wired but idle, build detection, log, kill-switch), compile
+x64, and give Linux/Proton install + test instructions. NO patches until M1 verifies.

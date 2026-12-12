@@ -1,0 +1,269 @@
+23:01:30.806 [info] === Heattimizer 0.2.0 (M2) - 2026-12-10 23:01:30 local ===
+23:01:30.806 [info] mod_build       : git=nogit config=Release compiled=Dec 10 2026 22:48:58 compiler=GNU 16.2.0
+23:01:30.806 [info] marker          : HEATTIMIZER_PROXY_MARKER/0.2.0/M2
+23:01:30.808 [info] self            : S:\steamapps\common\Need for Speed Heat\dxgi.dll
+23:01:30.808 [info] process         : pid=1140 exe=S:\steamapps\common\Need for Speed Heat\NeedForSpeedHeat.exe
+23:01:30.808 [info] host            : Wine 11.0 (wine-11.0)
+23:01:30.809 [info] steam           : appid=1222680 compat_tool=/home/cyrixjd115/.local/share/Steam/steamapps/common/Proton - Experimental:/home/cyrixjd115/.local/share/Steam/steamapps/common/SteamLinuxRuntime_4
+23:01:30.809 [info] proxy           : system dxgi.dll 10.0.17763.1 at C:\windows\system32\dxgi.dll
+23:01:30.809 [info] proxy           : 22 exports, 5 bound to the system DLL, 17 stubbed (absent here, return E_NOTIMPL): ApplyCompatResolutionQuirking CompatString CompatValue DXGIDumpJournal PIXBeginCapture PIXEndCapture PIXGetCaptureState SetAppCompatStringPointer UpdateHMDEmulationStatus DXGID3D10CreateDevice DXGID3D10CreateLayeredDevice DXGID3D10GetLayeredDeviceSize DXGID3D10RegisterLayers DXGIDisableVBlankVirtualization DXGIReportAdapterConfiguration DXGID3D10ETWRundown DXGIRevertToSxS
+23:01:30.809 [info] config          : S:\steamapps\common\Need for Speed Heat\Heattimizer.ini
+23:01:30.809 [info] config          : Enabled=1 LogLevel=info BuildHash=fingerprint
+23:01:30.809 [info] patches         : switches CutsceneDecode=1 CpuThreads=1 DevConsole=0 Dlss=0 (CpuThreads, DevConsole and Dlss have no effect yet)
+23:01:30.809 [info] build.exe        : S:\steamapps\common\Need for Speed Heat\NeedForSpeedHeat.exe
+23:01:30.809 [info] build.size       : 336545280 bytes
+23:01:30.809 [info] build.pe         : machine=0x8664 sections=18 timestamp=0x614c9192 (2021-09-23 14:39:14 UTC) entry=0x14a3d000 image=0x14a3e000
+23:01:30.810 [info] build.fingerprint: 8d8333922450d6cc494a8613c4ff8875f40df0817acb06a9ab8c250f50fbff87
+23:01:30.810 [info] build.version    : 1.0.60.7040
+23:01:30.811 [info] build.steam      : appid=1222680 buildid=10351341 (from appmanifest_1222680.acf)
+23:01:30.811 [info] build.verdict    : KNOWN - Need for Speed Heat 1.0.60.7040, Steam build 10351341
+23:01:30.811 [info] minhook         : v1.3.4 initialised (idle) - no hooks created
+23:01:30.811 [info] scan            : image 0x140000000-0x154a3e000: 6 executable region(s), 297 MB
+23:01:30.940 [info] scan            : t= 0 s  297 MB searched  signature hits: 1
+23:01:31.261 [info] splitlocks      : 246 locked accesses in executable memory whose operand lies across a cache-line boundary: 17 xchg r16, 107 xchg r32, 111 xchg r64, 11 lock-prefixed
+23:01:31.261 [info] splitlocks      : [ 1] rva 0x000d422ef  xchg r32,[mem]     -> rva 0x00fd422fd, 4 bytes   87 0D 08 00 00 0F
+23:01:31.261 [info] splitlocks      : [ 2] rva 0x003217776  xchg r32,[mem]     -> rva 0x008aebf7e, 4 bytes   87 05 02 48 8D 05
+23:01:31.261 [info] splitlocks      : [ 3] rva 0x005875b77  xchg r32,[mem]     -> rva 0x00d0961ff, 4 bytes   87 05 82 06 82 07
+23:01:31.261 [info] splitlocks      : [ 4] rva 0x005a7a573  xchg r64,[mem]     -> rva 0x010970dff, 8 bytes   44 87 3D 85 68 EF 0A
+23:01:31.261 [info] splitlocks      : [ 5] rva 0x005a828bd  xchg r64,[mem]     -> rva 0x00b1cbffc, 8 bytes   44 87 2D 38 97 74 05
+23:01:31.261 [info] splitlocks      : [ 6] rva 0x005b1c730  xchg r32,[mem]     -> rva 0x00af6d67e, 4 bytes   87 0D 48 0F 45 05
+23:01:31.261 [info] splitlocks      : [ 7] rva 0x005b51d98  xchg r32,[mem]     -> rva 0x005b6717e, 4 bytes   87 05 E0 53 01 00
+23:01:31.261 [info] splitlocks      : [ 8] rva 0x005bd5d71  xchg r32,[mem]     -> rva 0x0094469fe, 4 bytes   87 0D 87 0C 87 03
+23:01:31.261 [info] splitlocks      : [ 9] rva 0x005e7031e  xchg r32,[mem]     -> rva 0x005280ffe, 4 bytes   87 2D DA 0C 41 FF
+23:01:31.261 [info] splitlocks      : [10] rva 0x005f5c5ba  xchg r32,[mem]     -> rva 0x00b830ebf, 4 bytes   87 15 FF 48 8D 05
+23:01:31.261 [info] splitlocks      : [11] rva 0x005f5cffa  xchg r32,[mem]     -> rva 0x00b8318ff, 4 bytes   87 15 FF 48 8D 05
+23:01:31.261 [info] splitlocks      : [12] rva 0x00601609a  xchg r32,[mem]     -> rva 0x006a0643f, 4 bytes   87 0D 9F 03 9F 00
+23:01:31.261 [info] splitlocks      : [13] rva 0x00605c92b  xchg r64,[mem]     -> rva 0x00b8d1cb9, 8 bytes   4F 87 05 87 53 87 05
+23:01:31.261 [info] splitlocks      : [14] rva 0x00611a1b2  xchg r32,[mem]     -> rva 0x00cb13d3f, 4 bytes   87 05 87 9B 9F 06
+23:01:31.261 [info] splitlocks      : [15] rva 0x00666caa2  xchg r32,[mem]     -> rva 0x0093d13bf, 4 bytes   87 1D 17 49 D6 02
+23:01:31.261 [info] splitlocks      : [16] rva 0x00666caab  xchg r32,[mem]     -> rva 0x0093d13bf, 4 bytes   87 1D 0E 49 D6 02
+23:01:31.261 [info] splitlocks      : [17] rva 0x006b6e3b1  xchg r32,[mem]     -> rva 0x007fb837f, 4 bytes   87 15 C8 9F 44 01
+23:01:31.261 [info] splitlocks      : [18] rva 0x006cfc041  xchg r32,[mem]     -> rva 0x0136097bf, 4 bytes   87 15 78 D7 90 0C
+23:01:31.261 [info] splitlocks      : [19] rva 0x006d3c741  xchg r64,[mem]     -> rva 0x01234dafe, 8 bytes   48 87 3D B6 13 61 0B
+23:01:31.261 [info] splitlocks      : [20] rva 0x006dd03c9  xchg r64,[mem]     -> rva 0x00e83457d, 8 bytes   48 87 0D AD 41 A6 07
+23:01:31.261 [info] splitlocks      : [21] rva 0x006e2681a  xchg r32,[mem]     -> rva 0x0108062be, 4 bytes   87 15 9E FA 9D 09
+23:01:31.261 [info] splitlocks      : [22] rva 0x006f0c221  xchg r64,[mem]     -> rva 0x00f849d7f, 8 bytes   48 87 1D 57 DB 93 08
+23:01:31.261 [info] splitlocks      : [23] rva 0x006f2852f  xchg r64,[mem]     -> rva 0x00bb38c7e, 8 bytes   4C 87 15 48 07 C1 04
+23:01:31.261 [info] splitlocks      : [24] rva 0x006f3e09d  xchg r64,[mem]     -> rva 0x00e87d5bb, 8 bytes   48 87 05 17 F5 93 07
+23:01:31.261 [info] splitlocks      : [25] rva 0x006f9033c  xchg r64,[mem]     -> rva 0x00ca25cba, 8 bytes   48 87 0D 77 59 A9 05
+23:01:31.261 [info] splitlocks      : [26] rva 0x006fe25e5  xchg r64,[mem]     -> rva 0x010b129fe, 8 bytes   48 87 3D 12 04 B3 09
+23:01:31.261 [info] splitlocks      : [27] rva 0x00723daf4  xchg r64,[mem]     -> rva 0x005f9a97e, 8 bytes   4D 87 05 83 CE D5 FE
+23:01:31.261 [info] splitlocks      : [28] rva 0x00730be76  xchg r32,[mem]     -> rva 0x0143006bf, 4 bytes   87 0D 43 48 FF 0C
+23:01:31.261 [info] splitlocks      : [29] rva 0x00730feed  xchg r64,[mem]     -> rva 0x01452a67a, 8 bytes   44 87 05 86 A7 21 0D
+23:01:31.261 [info] splitlocks      : [30] rva 0x007337e25  xchg r32,[mem]     -> rva 0x00468ad3e, 4 bytes   87 35 13 2F 35 FD
+23:01:31.261 [info] splitlocks      : [31] rva 0x007341c83  xchg r32,[mem]     -> rva 0x007431d3d, 4 bytes   87 0D B4 00 0F 00
+23:01:31.261 [info] splitlocks      : [32] rva 0x0073a2b63  xchg r64,[mem]     -> rva 0x0074ae53d, 8 bytes   4C 87 05 D3 B9 10 00
+23:01:31.261 [info] splitlocks      : [33] rva 0x007432414  xchg r64,[mem]     -> rva 0x00bb0b57c, 8 bytes   48 87 0D 61 91 6D 04
+23:01:31.261 [info] splitlocks      : [34] rva 0x007448ec0  xchg r64,[mem]     -> rva 0x0089ea6fd, 8 bytes   44 87 05 36 18 5A 01
+23:01:31.261 [info] splitlocks      : [35] rva 0x0074b64ab  xchg r32,[mem]     -> rva 0x005987e3f, 4 bytes   87 0D 8E 19 4D FE
+23:01:31.261 [info] splitlocks      : [36] rva 0x007521ed2  xchg r16,[mem]     -> rva 0x0099ac9bf, 2 bytes   66 87 35 E6 AA 48 02
+23:01:31.261 [info] splitlocks      : [37] rva 0x0075c4132  xchg r32,[mem]     -> rva 0x009e0e3bf, 4 bytes   87 2D 87 A2 84 02
+23:01:31.261 [info] splitlocks      : [38] rva 0x00782b1b0  xchg r32,[mem]     -> rva 0x00f09b83d, 4 bytes   87 05 87 06 87 07
+23:01:31.261 [info] splitlocks      : [39] rva 0x0078bd7ad  xchg r64,[mem]     -> rva 0x0064e3abe, 8 bytes   48 87 05 0A 63 C2 FE
+23:01:31.261 [info] splitlocks      : [40] rva 0x007913acc  xchg r64,[mem]     -> rva 0x008a962fa, 8 bytes   48 87 05 27 28 18 01
+23:01:31.261 [info] splitlocks      : [41] rva 0x007974935  xchg r64,[mem]     -> rva 0x00827cf79, 8 bytes   48 87 3D 3D 86 90 00
+23:01:31.261 [info] splitlocks      : [42] rva 0x007974d5e  xchg r64,[mem]     -> rva 0x0109afb3f, 8 bytes   44 87 05 DA AD 03 09
+23:01:31.261 [info] splitlocks      : [43] rva 0x00798d7b5  xchg r64,[mem]     -> rva 0x00c19cd7a, 8 bytes   48 87 0D BE F5 80 04
+23:01:31.261 [info] splitlocks      : [44] rva 0x0079ff179  xchg r32,[mem]     -> rva 0x007a0f17e, 4 bytes   87 25 FF FF 00 00
+23:01:31.261 [info] splitlocks      : [45] rva 0x007ac5ed3  xchg r64,[mem]     -> rva 0x00ea00efd, 8 bytes   48 87 0D 23 B0 F3 06
+23:01:31.261 [info] splitlocks      : [46] rva 0x007b5f225  xchg r32,[mem]     -> rva 0x007103e3f, 4 bytes   87 3D 14 4C 5A FF
+23:01:31.261 [info] splitlocks      : [47] rva 0x007b76a6d  xchg r64,[mem]     -> rva 0x00aa984fd, 8 bytes   4C 87 1D 89 1A F2 02
+23:01:31.261 [info] splitlocks      : [48] rva 0x007c08841  xchg r64,[mem]     -> rva 0x00a688f3b, 8 bytes   4C 87 05 F3 06 A8 02
+23:01:31.261 [info] splitlocks      : [49] rva 0x007c1e04d  xchg r64,[mem]     -> rva 0x0054eaab9, 8 bytes   48 87 15 65 CA 8C FD
+23:01:31.261 [info] splitlocks      : [50] rva 0x007cd61f3  xchg r32,[mem]     -> rva 0x002536e7f, 4 bytes   87 0D 86 0C 86 FA
+23:01:31.261 [info] splitlocks      : [51] rva 0x007e00df8  xchg r64,[mem]     -> rva 0x0056443bd, 8 bytes   48 87 3D BE 35 84 FD
+23:01:31.261 [info] splitlocks      : [52] rva 0x007e16ebe  xchg r32,[mem]     -> rva 0x00b3f32ff, 4 bytes   87 0D 3B C4 5D 03
+23:01:31.261 [info] splitlocks      : [53] rva 0x007e462e1  xchg r32,[mem]     -> rva 0x00ee089be, 4 bytes   87 05 D7 26 FC 06
+23:01:31.261 [info] splitlocks      : [54] rva 0x007e816c9  xchg r64,[mem]     -> rva 0x00e67923a, 8 bytes   48 87 15 6A 7B 7F 06
+23:01:31.261 [info] splitlocks      : [55] rva 0x008137203  xchg r64,[mem]     -> rva 0x0099792fa, 8 bytes   44 87 35 F0 20 84 01
+23:01:31.261 [info] splitlocks      : [56] rva 0x00824a8e7  xchg r64,[mem]     -> rva 0x008838cbe, 8 bytes   48 87 05 D0 E3 5E 00
+23:01:31.261 [info] splitlocks      : [57] rva 0x0082ba0b2  xchg r16,[mem]     -> rva 0x00b5b1a3f, 2 bytes   66 87 0D 86 79 2F 03
+23:01:31.261 [info] splitlocks      : [58] rva 0x00832cd5f  xchg r64,[mem]     -> rva 0x00594a87c, 8 bytes   48 87 15 16 DB 61 FD
+23:01:31.261 [info] splitlocks      : [59] rva 0x00770c88e  lock ... [mem]     -> rva 0x0082b233f, 4 bytes   F0 44 21 35 A9 5A BA 00
+23:01:31.261 [info] splitlocks      : [60] rva 0x0084491af  xchg r32,[mem]     -> rva 0x008cc953d, 4 bytes   87 0D 88 03 88 00
+23:01:31.261 [info] splitlocks      : [61] rva 0x0085b7e57  xchg r64,[mem]     -> rva 0x00e1027fc, 8 bytes   48 87 0D 9E A9 B4 05
+23:01:31.261 [info] splitlocks      : [62] rva 0x0085e71a7  xchg r64,[mem]     -> rva 0x00bb38c7e, 8 bytes   48 87 0D D0 1A 55 03
+23:01:31.261 [info] splitlocks      : [63] rva 0x0085ec1a9  xchg r32,[mem]     -> rva 0x00578c3fe, 4 bytes   87 05 4F 02 1A FD
+23:01:31.261 [info] splitlocks      : [64] rva 0x0085ec758  xchg r32,[mem]     -> rva 0x00578c3fe, 4 bytes   87 15 A0 FC 19 FD
+23:01:31.261 [info] splitlocks      : ... and 182 more
+23:01:31.261 [info] splitlocks      : the kernel reported a trap at rva 0x006cfc041: 87 15 78 D7 90 0C 0F 10 06 4C 8D 4C 24 40 48   (listed above)
+23:01:31.261 [info] splitlocks      : the kernel reported a trap at rva 0x00b201a02: 4D 87 98 10 06 00 00 4D 89 FB 4D 89 98 10 06
+23:01:31.261 [info] splitlocks      : the kernel reported a trap at rva 0x00c63ca74: 87 05 05 EB 80 FF 48 8B 4D E7 48 8D 55 6F 48
+23:01:31.261 [info] patch.cutscene  : signature 66 87 05 5D 99 29 02 found once at 0x14e6d749b (rva 0xe6d749b)
+23:01:31.261 [info] patch.cutscene  : xchg ax, [rip+0x229995d]: a locked 2-byte access at rva 0x10970dff, byte 63 of its cache line - a split lock
+23:01:31.261 [info] PATCH CutsceneDecode: APPLIED at 0x14e6d749b (rva 0xe6d749b): 66 87 05 5D 99 29 02 -> 66 89 05 5D 99 29 02
+23:01:31.261 [info] patch.cutscene  : the exchange is a plain store now; the split lock is gone. The file on disk is not modified.
+23:01:31.262 [info] FINAL STATE: ACTIVE - 1 patch applied (CutsceneDecode)
+23:01:31.262 [info] profile         : sampling for 240 s: one other thread is suspended per millisecond, its instruction pointer recorded, and it is resumed. Nothing is patched.
+23:02:01.263 [info] profile         : last 30 s: 20561 samples - in game code 9.2%, in a system call 89.5%, in other DLLs 1.2%, beyond the table 0, kernel split_lock_mitigate=0
+23:02:01.263 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 1.2% of all samples, 129 address(es)
+23:02:01.263 [info] profile         : [ 1]     0.0%      14x  rva 0x00bea66d4  xchg r32,[mem]   -> ~heap 0x47e1daff, 4 bytes, stopped after it  ~2 thread(s), Job0
+23:02:01.263 [info] profile         :        87 9F 80 00 00 00
+23:02:01.263 [info] profile         : [ 2]     0.0%       9x  rva 0x00563aa5d  xchg r32,[mem]   -> ~heap 0x5fe43f, 4 bytes, stopped after it  ~1 thread(s), tid 1144
+23:02:01.263 [info] profile         :        87 80 E4 F4 12 5E
+23:02:01.263 [info] profile         : [ 3]     0.0%       7x  rva 0x00e94dc35  xchg r32,[mem]   -> ~heap 0x5fe03f, 4 bytes, stopped after it  ~3 thread(s), Job0
+23:02:01.263 [info] profile         :        87 2F
+23:02:01.263 [info] profile         : [ 4]     0.0%       7x  rva 0x00ae7cdee  xchg r32,[mem]   -> ~heap 0x5fe43f, 4 bytes, stopped after it  ~1 thread(s), tid 1144
+23:02:01.263 [info] profile         :        87 53 30
+23:02:01.263 [info] profile         : [ 5]     0.0%       7x  rva 0x00a47d855  xchg r32,[mem]   -> ~heap 0x47e1dd3f, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 B7 F8 01 00 00
+23:02:01.263 [info] profile         : [ 6]     0.0%       6x  rva 0x013396333  xchg r32,[mem]   -> ~heap 0x47e1ddbf, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 9F A8 07 00 00
+23:02:01.263 [info] profile         : [ 7]     0.0%       6x  rva 0x0144d9ae3  xchg r32,[mem]   -> ~heap 0x5fe43f, 4 bytes, stopped after it  ~2 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 10
+23:02:01.263 [info] profile         : [ 8]     0.0%       6x  rva 0x01405fb95  xchg r32,[mem]   -> ~heap 0x47e1dfbf, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 A3 6C A3 1E A5
+23:02:01.263 [info] profile         : [ 9]     0.0%       6x  rva 0x00df6a1b7  xchg r32,[mem]   -> ~heap 0x5feb3f, 4 bytes, stopped after it  ~1 thread(s), tid 1144
+23:02:01.263 [info] profile         :        87 BB 30 07 00 00
+23:02:01.263 [info] profile         : [10]     0.0%       5x  rva 0x01095af90  xchg r32,[mem]   -> ~heap 0x5fe43f, 4 bytes, stopped after it  ~1 thread(s), tid 1144
+23:02:01.263 [info] profile         :        87 A9 51 BA 3B BF
+23:02:01.263 [info] profile         : [11]     0.0%       4x  rva 0x00ed8254f  xchg r32,[mem]   -> ~heap 0x47e1d9ff, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 B7 B8 01 00 00
+23:02:01.263 [info] profile         : [12]     0.0%       4x  rva 0x00f0ecfd6  xchg r32,[mem]   -> ~heap 0x5fe43f, 4 bytes, stopped after it  ~1 thread(s), tid 1144
+23:02:01.263 [info] profile         :        87 73 30
+23:02:01.263 [info] profile         : [13]     0.0%       4x  rva 0x01025408e  xchg r32,[mem]   -> ~heap 0x47e1dfff, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 B7 B0 0A 00 00
+23:02:01.263 [info] profile         : [14]     0.0%       4x  rva 0x013396340  xchg r32,[mem]   -> ~heap 0x47e1dabf, 4 bytes, stopped after it  ~1 thread(s), MainLoop
+23:02:01.263 [info] profile         :        87 9F A8 07 00 00
+23:02:01.263 [info] profile         : [15]     0.0%       4x  rva 0x009009e86  xchg r32,[mem]   -> ~heap 0x47e1cebf, 4 bytes, stopped after it  ~2 thread(s), Job0
+23:02:01.263 [info] profile         :        87 07
+23:02:01.263 [info] profile         : [16]     0.0%       4x  rva 0x013050ebf  xchg r32,[mem]   -> ~heap 0x47e1daff, 4 bytes, stopped after it  ~2 thread(s), Job0
+23:02:01.263 [info] profile         :        87 87 80 00 00 00
+23:02:01.263 [info] profile         : hottest game code that is not a split lock:
+23:02:01.263 [info] profile         : [ 1]     0.1%      25x  rva 0x00632c23a  87 AA E8 04 00 00 48 B8  (stopped right after a locked access, aligned)  Job0
+23:02:01.263 [info] profile         : [ 2]     0.1%      22x  rva 0x00632c166  87 87 34 2D 4C 53 33 0D  (stopped right after a locked access, aligned)  Job0
+23:02:01.263 [info] profile         : [ 3]     0.0%      20x  rva 0x006eb5353  48 01 2C 24 48 29 CD 48  tid 1144
+23:02:01.264 [info] profile         : [ 4]     0.0%      18x  rva 0x006eb529d  48 83 C4 F8 48 89 14 24  tid 1144
+23:02:01.264 [info] profile         : [ 5]     0.0%      18x  rva 0x00632c281  87 AA E8 04 00 00 41 57  (stopped right after a locked access, aligned)  Job0
+23:02:01.264 [info] profile         : [ 6]     0.0%      17x  rva 0x006eb5190  48 83 E5 00 66 29 ED 66  tid 1144
+23:02:01.264 [info] profile         : [ 7]     0.0%      17x  rva 0x007e816d0  87 15 6A 7B 7F 06 48 01  (stopped right after a locked access, aligned)  retroThread
+23:02:01.264 [info] profile         : [ 8]     0.0%      17x  rva 0x0106b15d4  4C 8B 14 24 48 8D 64 24  tid 1144
+23:02:31.265 [info] profile         : last 30 s: 17541 samples - in game code 4.7%, in a system call 91.1%, in other DLLs 4.0%, beyond the table 0, kernel split_lock_mitigate=0
+23:02:31.265 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.0% of all samples, 4 address(es)
+23:02:31.265 [info] profile         : [ 1]     0.0%       4x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:02:31.265 [info] profile         :        87 05 05 EB 80 FF
+23:02:31.265 [info] profile         : [ 2]     0.0%       1x  rva 0x0056667e8  xchg r32,[mem]   -> ~heap 0x48d5e2be, 4 bytes, stopped after it  ~1 thread(s), Job7
+23:02:31.265 [info] profile         :        87 A0 19 EE 63 2D
+23:02:31.265 [info] profile         : [ 3]     0.0%       1x  rva 0x007ac5ed4  xchg r32,[mem]   -> ~rva 0x00ea00efd, 4 bytes, stopped after it  ~1 thread(s), Job6
+23:02:31.265 [info] profile         :        87 0D 23 B0 F3 06
+23:02:31.265 [info] profile         : [ 4]     0.0%       1x  rva 0x01134721a  xchg r32,[mem]   -> ~heap 0x48d5dfbe, 4 bytes, stopped after it  ~1 thread(s), Job7
+23:02:31.265 [info] profile         :        87 3A
+23:02:31.265 [info] profile         : hottest game code that is not a split lock:
+23:02:31.265 [info] profile         : [ 1]     0.2%      38x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job5
+23:02:31.265 [info] profile         : [ 2]     0.1%      20x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job5
+23:02:31.265 [info] profile         : [ 3]     0.1%      20x  rva 0x009930481  48 C1 E2 20 48 09 D0 48  Job10
+23:02:31.265 [info] profile         : [ 4]     0.1%      19x  rva 0x00a5210ce  87 05 0B 80 2A 06 66 0F  (stopped right after a locked access, aligned)  Job0
+23:02:31.265 [info] profile         : [ 5]     0.1%      18x  rva 0x00992964f  48 89 CF 48 85 C0 74 12  Job5
+23:02:31.265 [info] profile         : [ 6]     0.0%      17x  rva 0x007e816d0  87 15 6A 7B 7F 06 48 01  (stopped right after a locked access, aligned)  retroThread
+23:02:31.265 [info] profile         : [ 7]     0.0%      17x  rva 0x00992967a  0F B6 86 B3 02 00 00 84  Job8
+23:02:31.265 [info] profile         : [ 8]     0.0%      16x  rva 0x001229a20  E9 1B FC 6F 08 CC CC CC  Job4
+23:03:01.263 [info] profile         : last 30 s: 19037 samples - in game code 3.4%, in a system call 92.7%, in other DLLs 3.7%, beyond the table 0, kernel split_lock_mitigate=0
+23:03:01.263 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.0% of all samples, 3 address(es)
+23:03:01.263 [info] profile         : [ 1]     0.0%       6x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:03:01.263 [info] profile         :        87 05 05 EB 80 FF
+23:03:01.263 [info] profile         : [ 2]     0.0%       1x  rva 0x00c63ca74  xchg r32,[mem]   -> rva 0x00be4b57f, 4 bytes, stopped in it  ~1 thread(s), Job2
+23:03:01.263 [info] profile         :        87 05 05 EB 80 FF
+23:03:01.263 [info] profile         : [ 3]     0.0%       1x  rva 0x00b07bd4a  xchg r32,[mem]   -> rva 0x0074ae53d, 4 bytes, stopped in it  ~1 thread(s), Job0
+23:03:01.263 [info] profile         :        48 87 05 EC 27 43 FC
+23:03:01.263 [info] profile         : hottest game code that is not a split lock:
+23:03:01.263 [info] profile         : [ 1]     0.1%      35x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job3
+23:03:01.263 [info] profile         : [ 2]     0.1%      21x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job5
+23:03:01.263 [info] profile         : [ 3]     0.0%      17x  rva 0x00039ed50  C2 00 00 CC CC CC CC CC  Job8
+23:03:01.263 [info] profile         : [ 4]     0.0%      16x  rva 0x00992967a  0F B6 86 B3 02 00 00 84  Job7
+23:03:01.263 [info] profile         : [ 5]     0.0%      16x  rva 0x00122f6c0  48 8B CB E8 88 F6 16 FF  Job2
+23:03:01.263 [info] profile         : [ 6]     0.0%      15x  rva 0x0012299f0  E9 8B F5 6F 08 CC CC CC  Job4
+23:03:01.263 [info] profile         : [ 7]     0.0%      14x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job1
+23:03:01.263 [info] profile         : [ 8]     0.0%      14x  rva 0x00a5210ce  87 05 0B 80 2A 06 66 0F  (stopped right after a locked access, aligned)  Job1
+23:03:31.268 [info] profile         : last 30 s: 16817 samples - in game code 4.4%, in a system call 91.5%, in other DLLs 3.9%, beyond the table 0, kernel split_lock_mitigate=0
+23:03:31.268 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.0% of all samples, 3 address(es)
+23:03:31.269 [info] profile         : [ 1]     0.0%       4x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:03:31.269 [info] profile         :        87 05 05 EB 80 FF
+23:03:31.269 [info] profile         : [ 2]     0.0%       1x  rva 0x00c63ca74  xchg r32,[mem]   -> rva 0x00be4b57f, 4 bytes, stopped in it  ~1 thread(s), Job2
+23:03:31.269 [info] profile         :        87 05 05 EB 80 FF
+23:03:31.269 [info] profile         : [ 3]     0.0%       1x  rva 0x013396333  xchg r32,[mem]   -> ~heap 0x4851effe, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:03:31.269 [info] profile         :        87 9F A8 07 00 00
+23:03:31.269 [info] profile         : hottest game code that is not a split lock:
+23:03:31.269 [info] profile         : [ 1]     0.2%      39x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job10
+23:03:31.269 [info] profile         : [ 2]     0.1%      24x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job11
+23:03:31.269 [info] profile         : [ 3]     0.1%      22x  rva 0x001229a20  E9 1B FC 6F 08 CC CC CC  Job10
+23:03:31.269 [info] profile         : [ 4]     0.1%      21x  rva 0x009930481  48 C1 E2 20 48 09 D0 48  Job7
+23:03:31.269 [info] profile         : [ 5]     0.1%      19x  rva 0x00a5210ce  87 05 0B 80 2A 06 66 0F  (stopped right after a locked access, aligned)  Job7
+23:03:31.269 [info] profile         : [ 6]     0.1%      18x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job6
+23:03:31.269 [info] profile         : [ 7]     0.1%      18x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job8
+23:03:31.269 [info] profile         : [ 8]     0.1%      17x  rva 0x00992964f  48 89 CF 48 85 C0 74 12  Job9
+23:04:01.267 [info] profile         : last 30 s: 13592 samples - in game code 6.6%, in a system call 88.5%, in other DLLs 4.7%, beyond the table 0, kernel split_lock_mitigate=0
+23:04:01.268 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.1% of all samples, 6 address(es)
+23:04:01.268 [info] profile         : [ 1]     0.0%       8x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:04:01.268 [info] profile         :        87 05 05 EB 80 FF
+23:04:01.268 [info] profile         : [ 2]     0.0%       2x  rva 0x00c63ca74  xchg r32,[mem]   -> rva 0x00be4b57f, 4 bytes, stopped in it  ~1 thread(s), Job2
+23:04:01.268 [info] profile         :        87 05 05 EB 80 FF
+23:04:01.268 [info] profile         : [ 3]     0.0%       2x  rva 0x0085e71a8  xchg r32,[mem]   -> ~rva 0x00bb38c7e, 4 bytes, stopped after it  ~2 thread(s), Job9
+23:04:01.268 [info] profile         :        87 0D D0 1A 55 03
+23:04:01.268 [info] profile         : [ 4]     0.0%       1x  rva 0x006cfc041  xchg r32,[mem]   -> rva 0x0136097bf, 4 bytes, stopped in it  ~1 thread(s), Job0
+23:04:01.268 [info] profile         :        87 15 78 D7 90 0C
+23:04:01.268 [info] profile         : [ 5]     0.0%       1x  rva 0x00951dd9d  xchg r32,[mem]   -> ~rva 0x007103e3f, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:04:01.268 [info] profile         :        87 0D 9C 60 BE FD
+23:04:01.268 [info] profile         : [ 6]     0.0%       1x  rva 0x009fcb136  xchg r32,[mem]   -> ~rva 0x00aa984fd, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:04:01.268 [info] profile         :        87 0D C1 D3 AC 00
+23:04:01.268 [info] profile         : hottest game code that is not a split lock:
+23:04:01.268 [info] profile         : [ 1]     0.2%      34x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job4
+23:04:01.268 [info] profile         : [ 2]     0.1%      25x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job10
+23:04:01.268 [info] profile         : [ 3]     0.1%      21x  rva 0x0012299f0  E9 8B F5 6F 08 CC CC CC  Job8
+23:04:01.268 [info] profile         : [ 4]     0.1%      21x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job7
+23:04:01.268 [info] profile         : [ 5]     0.1%      19x  rva 0x00992964f  48 89 CF 48 85 C0 74 12  Job4
+23:04:01.268 [info] profile         : [ 6]     0.1%      16x  rva 0x00039ed50  C2 00 00 CC CC CC CC CC  Job3
+23:04:01.268 [info] profile         : [ 7]     0.1%      15x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job0
+23:04:01.268 [info] profile         : [ 8]     0.1%      15x  rva 0x009929669  48 89 74 24 50 48 8B 31  Job6
+23:04:31.268 [info] profile         : last 30 s: 16711 samples - in game code 5.5%, in a system call 89.7%, in other DLLs 4.7%, beyond the table 0, kernel split_lock_mitigate=0
+23:04:31.268 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.1% of all samples, 4 address(es)
+23:04:31.268 [info] profile         : [ 1]     0.0%      16x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:04:31.268 [info] profile         :        87 05 05 EB 80 FF
+23:04:31.268 [info] profile         : [ 2]     0.0%       2x  rva 0x00c63ca74  xchg r32,[mem]   -> rva 0x00be4b57f, 4 bytes, stopped in it  ~1 thread(s), Job2
+23:04:31.268 [info] profile         :        87 05 05 EB 80 FF
+23:04:31.268 [info] profile         : [ 3]     0.0%       2x  rva 0x00b07bd4b  xchg r32,[mem]   -> ~rva 0x0074ae53d, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:04:31.268 [info] profile         :        87 05 EC 27 43 FC
+23:04:31.268 [info] profile         : [ 4]     0.0%       1x  rva 0x00951dd9d  xchg r32,[mem]   -> ~rva 0x007103e3f, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:04:31.268 [info] profile         :        87 0D 9C 60 BE FD
+23:04:31.268 [info] profile         : hottest game code that is not a split lock:
+23:04:31.268 [info] profile         : [ 1]     0.2%      35x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job11
+23:04:31.268 [info] profile         : [ 2]     0.1%      27x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job9
+23:04:31.268 [info] profile         : [ 3]     0.1%      25x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job11
+23:04:31.268 [info] profile         : [ 4]     0.1%      19x  rva 0x0012299f0  E9 8B F5 6F 08 CC CC CC  Job11
+23:04:31.268 [info] profile         : [ 5]     0.0%      15x  rva 0x00992964f  48 89 CF 48 85 C0 74 12  Job6
+23:04:31.268 [info] profile         : [ 6]     0.0%      14x  rva 0x00122f65a  83 E9 01 0F 84 96 00 00  Job3
+23:04:31.268 [info] profile         : [ 7]     0.0%      14x  rva 0x009930481  48 C1 E2 20 48 09 D0 48  Job6
+23:04:31.268 [info] profile         : [ 8]     0.0%      13x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job8
+23:05:01.270 [info] profile         : last 30 s: 16807 samples - in game code 5.1%, in a system call 90.1%, in other DLLs 4.6%, beyond the table 0, kernel split_lock_mitigate=0
+23:05:01.270 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.0% of all samples, 4 address(es)
+23:05:01.270 [info] profile         : [ 1]     0.0%       7x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:05:01.270 [info] profile         :        87 05 05 EB 80 FF
+23:05:01.270 [info] profile         : [ 2]     0.0%       1x  rva 0x00c63ca74  xchg r32,[mem]   -> rva 0x00be4b57f, 4 bytes, stopped in it  ~1 thread(s), Job2
+23:05:01.270 [info] profile         :        87 05 05 EB 80 FF
+23:05:01.270 [info] profile         : [ 3]     0.0%       1x  rva 0x00951dd9d  xchg r32,[mem]   -> ~rva 0x007103e3f, 4 bytes, stopped after it  ~1 thread(s), Job0
+23:05:01.270 [info] profile         :        87 0D 9C 60 BE FD
+23:05:01.270 [info] profile         : [ 4]     0.0%       1x  rva 0x00951dd9d  xchg r32,[mem]   -> rva 0x007103e3f, 4 bytes, stopped in it  ~1 thread(s), Job0
+23:05:01.270 [info] profile         :        87 0D 9C 60 BE FD
+23:05:01.270 [info] profile         : hottest game code that is not a split lock:
+23:05:01.270 [info] profile         : [ 1]     0.1%      32x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job10
+23:05:01.270 [info] profile         : [ 2]     0.1%      24x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job3
+23:05:01.270 [info] profile         : [ 3]     0.1%      21x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job5
+23:05:01.270 [info] profile         : [ 4]     0.1%      20x  rva 0x00992964f  48 89 CF 48 85 C0 74 12  Job8
+23:05:01.270 [info] profile         : [ 5]     0.1%      20x  rva 0x009929669  48 89 74 24 50 48 8B 31  Job0
+23:05:01.270 [info] profile         : [ 6]     0.1%      19x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job5
+23:05:01.270 [info] profile         : [ 7]     0.1%      17x  rva 0x00992967a  0F B6 86 B3 02 00 00 84  Job1
+23:05:01.270 [info] profile         : [ 8]     0.0%      16x  rva 0x009930481  48 C1 E2 20 48 09 D0 48  Job11
+23:05:31.265 [info] profile         : last 30 s: 15010 samples - in game code 5.9%, in a system call 89.1%, in other DLLs 4.8%, beyond the table 0, kernel split_lock_mitigate=0
+23:05:31.265 [info] profile         : split locks, by how often a thread was stopped at them or right after them: 0.0% of all samples, 2 address(es)
+23:05:31.266 [info] profile         : [ 1]     0.0%      11x  rva 0x00c63ca74  xchg r32,[mem]   -> ~rva 0x00be4b57f, 4 bytes, stopped after it  ~1 thread(s), Job2
+23:05:31.266 [info] profile         :        87 05 05 EB 80 FF
+23:05:31.266 [info] profile         : [ 2]     0.0%       3x  rva 0x0085e71a8  xchg r32,[mem]   -> ~rva 0x00bb38c7e, 4 bytes, stopped after it  ~2 thread(s), Job1
+23:05:31.266 [info] profile         :        87 0D D0 1A 55 03
+23:05:31.266 [info] profile         : hottest game code that is not a split lock:
+23:05:31.266 [info] profile         : [ 1]     0.2%      38x  rva 0x009929678  74 47 0F B6 86 B3 02 00  Job2
+23:05:31.266 [info] profile         : [ 2]     0.1%      19x  rva 0x001229a10  E9 DB F7 6F 08 CC CC CC  Job4
+23:05:31.266 [info] profile         : [ 3]     0.1%      18x  rva 0x00122f6c8  48 8B CB E8 50 A3 FF FF  Job5
+23:05:31.266 [info] profile         : [ 4]     0.1%      18x  rva 0x009930481  48 C1 E2 20 48 09 D0 48  Job1
+23:05:31.266 [info] profile         : [ 5]     0.1%      17x  rva 0x00122f6c0  48 8B CB E8 88 F6 16 FF  Job6
+23:05:31.266 [info] profile         : [ 6]     0.1%      17x  rva 0x001229a20  E9 1B FC 6F 08 CC CC CC  Job1
+23:05:31.266 [info] profile         : [ 7]     0.1%      16x  rva 0x00122f64a  8B FA 8B CA C1 E9 0D 83  Job1
+23:05:31.266 [info] profile         : [ 8]     0.0%      14x  rva 0x00992967a  0F B6 86 B3 02 00 00 84  Job5

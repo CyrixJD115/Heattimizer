@@ -1,0 +1,173 @@
+NFS HEAT (STEAM) — DLL MODDING RESEARCH GUIDE
+For: Cyrix — goal = write his own DLL-based optimization mods
+Compiled by Furyx, 2026-12-10 (research verified live; nothing invented)
+
+=====================================================
+1. HOW NFS HEAT MODDING WORKS (Frostbite 3, DX11)
+=====================================================
+Game: NeedForSpeedHeat.exe, Frostbite 3, DirectX 11 renderer (TAA/FXAA).
+No official mod support, no shipped loader. The community mods at 3 layers:
+
+LAYER A - Assets (Frosty Tool Suite): .fbmod files built with Frosty Mod
+Manager/Editor; edits Frostbite data (EBX tables, meshes, textures, shaders)
+into a ModData folder. No code runs. 95% of Nexus/NFSMods content.
+
+LAYER B - Native DLL injection (THE LAYER YOU WANT):
+A DLL named dxgi.dll or dinput8.dll (both proven for Heat) is dropped
+beside NeedForSpeedHeat.exe; Windows loads it into the process at startup.
+Two proven patterns:
+  - Forwarding proxy: DLL forwards all DXGI calls to the real system
+    dxgi.dll via GetProcAddress, does its own work in DllMain/threads.
+  - Hooking + memory patching: injected DLL sig-scans the exe in memory,
+    patches bytes, and/or detours functions (MinHook).
+
+LAYER C - External memory tools: separate .exe reads/writes the game
+process (WriteProcessMemory style). Same primitives, no injection.
+
+BONUS LAYER - Frostbite dev console: Heat ships with dev console functions
+compiled in but DISABLED; a dxgi.dll proxy can unlock them at launch
+(Nexus mod 748). Closest thing to a live tunable layer - engine variables
+tweakable at runtime. Strong candidate for your own first mod.
+
+=====================================================
+2. REAL PROJECTS TO STUDY (all verified live)
+=====================================================
+- VelocityPulse/NFSHeatMods - github.com/VelocityPulse/NFSHeatMods
+  Frosty .fbmod mods PLUS a working minimal dxgi.dll forwarding proxy
+  (C++/MinGW source in-repo, src/tools/spotifysync/proxy/dllmain.cpp)
+  and research docs on Heat's EBX format + damage tables.
+  = best single template for your first proxy DLL.
+
+- NorthLantern/Need-for-Speed-Heat-CG-Fix - github.com/NorthLantern/
+  Need-for-Speed-Heat-CG-Fix
+  dinput8.dll beside the exe; runtime memory patch fixing pre-rendered
+  cutscene stutter. Writes HeatCGFix.log with APPLIED/ACTIVE/UNSUPPORTED
+  states (runtime signature validation pattern - COPY THIS). Steam x64
+  verified, exe untouched on disk. Full source included.
+
+- tomreason/nfsheatvr - github.com/tomreason/nfsheatvr
+  C++/CMake, MinHook v1.3.4 (TsudaKageyu/minhook, BSD-2) x64 detours;
+  hooks the Frostbite camera, injects D3D11/OpenXR runtime, reads the
+  depth buffer; auto-detects Steam/EA launch hand-off. Tested against
+  NeedForSpeedHeat.exe 1.0.60.7040 / Steam build 10351341.
+  = most complete open-source hooking project for Heat.
+
+- TheWeaklessOne/nfs-heat-dlss - github.com/TheWeaklessOne/nfs-heat-dlss
+  (also Nexus mod 833). Hooks the game's own TAA pass and feeds NVIDIA
+  DLSS/DLAA its jittered HDR color, depth, motion vectors, camera jitter
+  - real DLAA instead of TAA, optional DLSS-5 neural render before HUD.
+  = the reference for DX11 render-pass interception.
+
+- x0reaxeax/nfsheat-hshifter - github.com/x0reaxeax/nfsheat-hshifter
+  External C tool; automatic runtime sig-scanning for gear addresses
+  each launch. Shows Heat's memory layout + sig-scan discipline.
+
+- zetxxs/nfs-heat-mod-injector - github.com/zetxxs/nfs-heat-mod-injector
+  Fixes Frosty mods not applying on Steam+EA installs; documents the
+  ModData symlink structure (74/76 patch entries are symlinks) with
+  hash-verified backups + rollback. Read for patch/win32 layout.
+
+- shubho193/nfs-heat-glowboard-bloom-fix - github.com/shubho193/
+  nfs-heat-glowboard-bloom-fix
+  Frosty mod generated PROGRAMMATICALLY (csc against FrostySdk.dll/
+  FrostyCore.dll) lowering emissive intensity of 411 sign meshes to 35%.
+  = how to script Frosty mod generation.
+
+- MinHook - github.com/TsudaKageyu/minhook - the x64 detour library
+  proven working against Heat.
+
+NOTE on "FPS unlockers": PC version has NO built-in FPS cap (people ask
+how to CAP it). The 60fps patches you find (armanate/nfsheat-60fps) are
+CONSOLE mods. Real PC optimization targets = CPU load, stutter,
+cutscene decode, TAA cost, VRAM.
+
+=====================================================
+3. EXISTING OPTIMIZATION MODS & WHAT THEY PATCH
+=====================================================
+- Octanium91/NFS_Heat_CPU_Load_FIX (286 stars) - github.com/Octanium91/
+  NFS_Heat_CPU_Load_FIX - THE canonical fix for the notorious 90-100%
+  CPU load: detects core count, generates user.cfg capping render
+  threads. Config-level, but the #1 performance lever.
+  Steam guide: steamcommunity.com/sharedfiles/filedetails/?id=2872596067
+- mshortt96/NFS-Heat-Processor-Config-Fix - GUI version of the same
+  (WMI core detection, backs up user.cfg).
+- UNITE Heat - nfsmods.xyz/mod/2106 - big Frosty overhaul with explicit
+  perf items: texture formats for memory budget (good for 4GB VRAM),
+  texture reverts for perf/loading, garage lighting tweaks. Optional
+  Online Patch for online play.
+- FPS BOOSTER - nexusmods.com/needforspeedheat/mods/510 - LOD/
+  streaming-distance reduction for frames at the cost of distance.
+- CG-Fix (above) - cutscene stutter, code-level.
+- DLSS mod (above) - replaces TAA: quality AND perf on weak GPUs.
+- PCGamingWiki known issues: spectator anims capped 30fps, HDR Dolby
+  Vision broken on modern Nvidia drivers, SSAA via Resolution Scale
+  50-200%, config in Documents\Need for Speed Heat\settings\. Cutscene
+  stutter + audio crackling widely reported - usually mitigated by the
+  user.cfg CPU fix, VSync, disabling Windows audio enhancements.
+
+=====================================================
+4. FRAMEWORKS / LOADERS / STEAM-vs-EA
+=====================================================
+- Frosty Tool Suite - github.com/CadeEvs/FrostyToolsuite (v1.0.6.3
+  works for Heat; ships NFSHEATSDK.dll profile). Needs the "Frosty Key"
+  file: nexusmods.com/needforspeedheat/mods/74.
+  WARNING: Frosty is CC BY-NC-ND 4.0 - your standalone DLL mods are
+  unaffected, but do NOT fork Frosty itself.
+- No ASI/BepInEx-style loader standard exists for Heat. Every DLL mod
+  is a standalone proxy beside the exe. ONE proxy per name - two
+  dxgi.dll mods can't coexist (CG-Fix readme says proxy chaining is
+  unsupported). Plan ONE DLL that does everything, or build a mini
+  internal loader that loads your other DLLs.
+- Steam vs EA/Origin: same game files, Frosty supports both.
+  Differences: (a) Steam version hands off to EA App services at
+  startup; (b) the Frosty-Launch-doesn't-apply-mods bug is specific to
+  Steam+EA installs (zetxxs tool targets it); (c) memory patches are
+  exe-build specific - but EA stopped updating Heat June 2020, so exe
+  offsets are stable.
+
+=====================================================
+5. RISKS
+=====================================================
+- ANTI-CHEAT: NONE. No EAC, no BattlEye, no Denuvo Anti-Cheat, no ban
+  enforcement since support ended June 2020. Community runs Cheat
+  Engine openly; consensus = zero ban risk for offline mods.
+- DRM: Steam version ships Denuvo + EA App account DRM. Proxy DLL mods
+  do NOT touch Denuvo. Never attempt to bypass it (illegal/ToS).
+- MEMORY-PATCH FRAGILITY: exe-build specific. Copy CG-Fix's pattern:
+  validate signature at runtime, log UNSUPPORTED, exit gracefully on
+  unexpected builds. Sig-scan in RUNTIME memory (Denuvo packs the exe
+  heavily; static offsets are unreliable).
+- PROXY CONFLICTS: ReShade/overlays/DLSS mods also use dxgi.dll/
+  dinput8.dll - only one of each name can be active.
+- ANTIVIRUS: homemade proxy DLLs often trigger false positives.
+
+=====================================================
+6. RECOMMENDED PATH FOR YOU (Rust/C++ background)
+=====================================================
+1. Skeleton: copy VelocityPulse's dxgi.dll forwarding proxy (C++/MinGW).
+2. Add MinHook for function detours (like nfsheatvr does).
+3. Runtime sig-scan NeedForSpeedHeat.exe (like CG-Fix) - never static
+   offsets; log APPLIED/UNSUPPORTED states.
+4. Best optimization targets:
+   - CPU thread behavior beyond user.cfg (runtime equivalent of the
+     CPU_Load_FIX)
+   - cutscene decode path (extend CG-Fix)
+   - TAA replacement (DLSS-style, per nfs-heat-dlss)
+   - Frostbite dev-console unlock + live render tweaks (per Nexus 748)
+5. Validate against the Steam exe build; test WITHOUT ReShade first.
+
+KEY URLS (quick list)
+- Frosty:        github.com/CadeEvs/FrostyToolsuite
+- Proxy+research:github.com/VelocityPulse/NFSHeatMods
+- CG-Fix DLL:    github.com/NorthLantern/Need-for-Speed-Heat-CG-Fix
+- MinHook hooks: github.com/tomreason/nfsheatvr
+- DLSS hook:     github.com/TheWeaklessOne/nfs-heat-dlss
+- Memory tool:   github.com/x0reaxeax/nfsheat-hshifter
+- Steam injector:github.com/zetxxs/nfs-heat-mod-injector
+- CPU fix:       github.com/Octanium91/NFS_Heat_CPU_Load_FIX
+- Frosty key:    nexusmods.com/needforspeedheat/mods/74
+- Console unlock:nexusmods.com/needforspeedheat/mods/748
+- UNITE:         nfsmods.xyz/mod/2106
+- PCGamingWiki:  pcgamingwiki.com/wiki/Need_for_Speed_Heat
+
+- end of guide -

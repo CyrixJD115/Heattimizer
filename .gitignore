@@ -1,0 +1,14 @@
+# Build directories
+build/
+
+# Python bytecode from the test tooling
+__pycache__/
+*.pyc
+
+# Editor / tooling
+.vscode/
+.idea/
+compile_commands.json
+
+# Session measurements (scripts/measure_session.py)
+results/
